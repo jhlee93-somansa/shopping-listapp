@@ -154,12 +154,12 @@
     // 2026-03-19 수정: Supabase 연동
     const SUPABASE_URL = 'https://crckvwmbsazghmhxfrvg.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNyY2t2d21ic2F6Z2htaHhmcnZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4NjAyMTMsImV4cCI6MjA4OTQzNjIxM30.0RbsUad0Vlwu_rF_TkVbq_0ZoVtsID3upRB0lpU8SVY';
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let items = [];
 
     async function loadItems() {
-      const { data, error } = await supabase
+      const { data, error } = await sb
         .from('shopping_items')
         .select('*')
         .order('created_at', { ascending: true });
@@ -205,7 +205,7 @@
       const name = input.value.trim();
       if (!name) return;
 
-      const { error } = await supabase
+      const { error } = await sb
         .from('shopping_items')
         .insert({ name, checked: false });
 
@@ -220,7 +220,7 @@
     }
 
     async function deleteItem(id) {
-      const { error } = await supabase
+      const { error } = await sb
         .from('shopping_items')
         .delete()
         .eq('id', id);
@@ -236,7 +236,7 @@
       const item = items.find(i => i.id === id);
       if (!item) return;
 
-      const { error } = await supabase
+      const { error } = await sb
         .from('shopping_items')
         .update({ checked: !item.checked })
         .eq('id', id);
